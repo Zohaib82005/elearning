@@ -17,7 +17,7 @@ class AdminController extends Controller
     public function dashboard()
     {
         $totalUsers = User::count();
-        $activeUsers = User::whereIn('status', ['1', 'verified'])->count();
+        $activeUsers = User::where('status', 1)->count();
         $totalCourses = Course::count();
         $totalEnrollments = Enrollment::count();
         $enrolledStudents = Enrollment::distinct('student_id')->count('student_id');
@@ -53,9 +53,9 @@ class AdminController extends Controller
         $user = User::findOrFail($id);
 
         if ($this->isApproved($user)) {
-            $user->status = $this->usesNumericStatus($user) ? 0 : 'blocked';
+            $user->status = 0;
         } else {
-            $user->status = $this->usesNumericStatus($user) ? 1 : 'verified';
+            $user->status = 1;
         }
 
         $user->save();
@@ -68,7 +68,7 @@ class AdminController extends Controller
         $user = User::findOrFail($id);
 
         if ($this->isApproved($user)) {
-            $user->status = $this->usesNumericStatus($user) ? 0 : 'blocked';
+            $user->status = 0;
             $user->save();
         }
 
@@ -151,11 +151,6 @@ class AdminController extends Controller
 
     private function isApproved(User $user): bool
     {
-        return in_array((string) $user->status, ['1', 'verified'], true);
-    }
-
-    private function usesNumericStatus(User $user): bool
-    {
-        return in_array((string) $user->status, ['0', '1'], true);
+        return $user->status == 1;
     }
 }

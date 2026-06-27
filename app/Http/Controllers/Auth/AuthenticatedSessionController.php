@@ -28,7 +28,7 @@ class AuthenticatedSessionController extends Controller
 		
 	    $user = User::where('email', $request->email)->first();
 
-        if (!empty($user) && in_array((string) $user->status, ['0', 'blocked'], true)) {
+        if (!empty($user) && $user->status === 0) {
             return redirect()->route('login') // your login route name
                  ->with('error', 'Your account is not approve.');
         }

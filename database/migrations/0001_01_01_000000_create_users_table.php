@@ -18,7 +18,7 @@ return new class extends Migration
             $table->enum('role', ['student', 'instructor', 'admin']);
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->enum('status', ['verified', 'blocked'])->default('verified');
+            $table->tinyInteger('status')->default(1);
             $table->rememberToken();
             $table->timestamps();
         });
